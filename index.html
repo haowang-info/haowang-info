@@ -246,6 +246,7 @@ td.mini{white-space:nowrap}
       <button class="tab" data-view="query">查询</button>
       <button class="tab on" data-view="admin">后台录入</button>
       <button class="tab" data-view="records">产品信息更新</button>
+      <button class="tab" data-view="bnlive">班牛实时更新</button>
     </div>
     <button class="badge" id="src-badge" title="点击尝试从公司接口同步最新数据"><span class="dot off" id="src-dot"></span><span id="src-text">内置快照 4605 条</span></button>
   </div>
@@ -311,6 +312,19 @@ td.mini{white-space:nowrap}
   <div id="view-records" hidden="">
     <div class="card" style="padding:0;overflow:hidden">
       <iframe id="rec-frame" title="产品信息实时更新记录" style="display:block;width:100%;height:80vh;min-height:520px;border:0;background:#fff"></iframe>
+    </div>
+  </div>
+
+  <!-- SECTION: bnlive view（顶部「班牛实时更新」） -->
+  <div id="view-bnlive" hidden="">
+    <div class="card">
+      <div class="searchbar">
+        <input id="bnq" type="search" placeholder="搜索货号 / 标题 / 分类，如 ABA001、包装尺寸、安装视频" autocomplete="off">
+        <button class="btn" id="btn-bnq">搜 索</button>
+        <button class="btn ghost" id="btn-bnq-all">显示全部</button>
+      </div>
+      <p class="hint" id="bnstat"></p>
+      <div id="bnlist" class="bnlv-list"></div>
     </div>
   </div>
 
@@ -1173,12 +1187,86 @@ function openPwSetting(){
 
 /* SECTION: view switch */
 var view="query";
+function bnLiveBindOnce(){
+  if(bnLiveBindOnce.done)return; bnLiveBindOnce.done=1;
+  var i=document.getElementById("bnq");
+  if(i)i.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();renderBnLivePanel();}});
+  var b=document.getElementById("btn-bnq");
+  if(b)b.addEventListener("click",function(){renderBnLivePanel();});
+  var a=document.getElementById("btn-bnq-all");
+  if(a)a.addEventListener("click",function(){var i2=document.getElementById("bnq");if(i2)i2.value="";renderBnLivePanel();});
+}
+function renderBnLivePanel(){
+  var box=document.getElementById("bnlist");
+  if(!box)return;
+  bnLiveBindOnce();
+  var stat=document.getElementById("bnstat");
+  var codes=(BNLIVE&&BNLIVE.codes)||{};
+  var keys=[];
+  for(var k in codes){ if(codes[k]&&codes[k].length) keys.push(k); }
+  var inp=document.getElementById("bnq");
+  var q=(inp&&inp.value||"").trim().toLowerCase();
+  if(q){
+    keys=keys.filter(function(k){
+      if(k.toLowerCase().indexOf(q)>=0)return true;
+      var ls=codes[k];
+      for(var i=0;i<ls.length;i++){var it=ls[i]||{};if(((it.t||"")+" "+(it.k||"")).toLowerCase().indexOf(q)>=0)return true;}
+      return false;
+    });
+  }
+  keys.sort();
+  var rows=0; keys.forEach(function(k){rows+=codes[k].length;});
+  var tot=Number((BNLIVE&&BNLIVE.total)||0), upd=(BNLIVE&&BNLIVE.updated)||"";
+  if(stat){
+    stat.textContent = tot
+      ? ("班牛知识库共 "+tot+" 条，命中 "+keys.length+" 个货号 / "+rows+" 条明细 · 数据同步于 "+(upd||"-")+(keys.length>200?"（只展示前 200 个货号，请用上面的搜索缩小范围）":""))
+      : ("班牛知识库还没有导入数据：把从班牛导出的 xlsx 放到桌面的「班牛知识库」文件夹，每天 09:05 自动导入并更新本页。");
+  }
+  box.innerHTML="";
+  if(!keys.length){
+    box.appendChild(el("div","bnl-empty", tot? "没有匹配的条目，换个关键词试试" : "暂无可展示的班牛条目"));
+    return;
+  }
+  keys.slice(0,200).forEach(function(k){
+    var c=el("div","bnlv-card");
+    var h=el("div","bnlv-h");
+    var ct=el("b",null,k);
+    ct.title="点击复制货号";
+    ct.addEventListener("click",function(){copyText(String(k),"货号");});
+    h.appendChild(ct);
+    var cp=el("button","cpbtn","复制");
+    cp.title="复制货号";
+    cp.addEventListener("click",function(e){e.stopPropagation();copyText(String(k),"货号");});
+    h.appendChild(cp);
+    h.appendChild(el("span","bnlv-n",codes[k].length+" 条"));
+    var jm=el("button","btn ghost sm","在查询里看该货号");
+    jm.addEventListener("click",function(){
+      var q2=document.getElementById("q");
+      if(q2)q2.value=k;
+      state.f="all"; state.q=k; state.page=1;
+      setView("query",true); doSearch();
+    });
+    h.appendChild(jm);
+    c.appendChild(h);
+    codes[k].slice(0,12).forEach(function(it){
+      var row=el("div","bnl-row");
+      row.appendChild(el("b",null,it.t||"（无标题）"));
+      if(it.k)row.appendChild(el("span","bnl-cat",it.k));
+      if(it.u)row.appendChild(el("span","bnl-time","更新 "+it.u));
+      if(it.v)row.appendChild(el("span","bnl-v","点击 "+it.v));
+      c.appendChild(row);
+    });
+    box.appendChild(c);
+  });
+}
+
 function setView(v,force){
   if((v==="admin"||v==="records")&&!force&&!unlocked()){
     openPassGate("",v);
     return;
   }
   view=v;
+  var blv=document.getElementById("view-bnlive");if(blv)blv.hidden=(v!=="bnlive");
   document.getElementById("view-query").hidden=(v!=="query");
   document.getElementById("view-admin").hidden=(v!=="admin");
   var rv=document.getElementById("view-records");if(rv)rv.hidden=(v!=="records");
@@ -1187,6 +1275,7 @@ function setView(v,force){
   renderAll();
 }
 function renderAll(){
+  if(view==="bnlive"&&typeof renderBnLivePanel==="function"){renderBnLivePanel();return;}
   if(view==="admin")renderAdmin(document.getElementById("aq").value.trim());
   else if(view==="records"){}
   else renderResults();
@@ -1249,6 +1338,13 @@ syncData(false);
 .updt .chg{font-size:12px;border-radius:5px;padding:1px 7px;border:1px solid}
 .updt .chg.mod{color:#8a5300;background:#fff7e8;border-color:#ffdca8}
 .updt .chg.add{color:#0b6b3a;background:#eefaf3;border-color:#b7e6c9}
+/* 班牛实时更新（顶部标签页） */
+.bnlv-list{display:flex;flex-direction:column;gap:10px}
+.bnlv-card{border:1px solid var(--line);border-radius:10px;padding:10px 12px 6px;background:#fff}
+.bnlv-h{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.bnlv-h b{font-size:13.5px;color:#25507f}
+.bnlv-n{font-size:12px;color:#8a94a6}
+.bnlv-h .btn{margin-left:auto}
 </style>
 <script>
 /* HAOWANG_AUTORELOAD：每2分钟静默看一眼线上版本号，发现更新就自动换数据，不用手动刷新 */
