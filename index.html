@@ -1130,7 +1130,7 @@ function setView(v,force){
   document.getElementById("view-query").hidden=(v!=="query");
   document.getElementById("view-admin").hidden=(v!=="admin");
   var rv=document.getElementById("view-records");if(rv)rv.hidden=(v!=="records");
-  if(v==="records"){var rf=document.getElementById("rec-frame");if(rf&&!rf.getAttribute("src")){rf.src=(location.protocol==="file:")?"产品信息实时更新记录.html?embed=1":"records.html?embed=1";}}
+  if(v==="records"){var rf=document.getElementById("rec-frame");if(rf&&!rf.getAttribute("src")){rf.src=(location.protocol==="file:")?"产品信息实时更新记录.html?embed=1":(location.host.indexOf("doubao.link")>=0?"https://haowang-info.github.io/haowang-info/records.html?embed=1":"records.html?embed=1");}}
   [].forEach.call(document.querySelectorAll("#tabs .tab"),function(b){b.className="tab"+(b.dataset.view===v?" on":"");});
   renderAll();
 }
