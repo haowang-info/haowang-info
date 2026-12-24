@@ -1168,7 +1168,6 @@ document.getElementById("btn-reset").addEventListener("click",function(){
   records=seed.slice();renderAll();toast("已恢复内置快照 "+records.length+" 条");
 });
 document.getElementById("src-badge").addEventListener("click",function(){syncData(true);});
-document.getElementById("sq").addEventListener("keydown",function(e){if(e.key==="Enter")renderShip();});
 
 /* SECTION: boot */
 setSrc("内置快照 "+records.length+" 条",false);
