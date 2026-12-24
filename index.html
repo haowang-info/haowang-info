@@ -88,6 +88,9 @@ h1{font-size:23px;font-weight:700;letter-spacing:3px;text-align:center;margin:8p
 .fld-t{font-weight:700;margin-bottom:7px}
 .tag{display:inline-block;background:#eef2f7;border:1px solid var(--line);border-radius:5px;padding:2px 9px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;word-break:break-all}
 .tag.seq{background:#e8f1ff;border-color:#c9ddff;color:var(--blue-d)}
+.tag{cursor:pointer}
+.cpbtn{margin:0 0 0 2px;background:#fff;border:1px solid var(--line);color:#3b4756;border-radius:5px;font-size:12.5px;padding:2px 8px;cursor:pointer;line-height:1.5;font-family:inherit}
+.cpbtn:hover{background:#f2f7ff;border-color:#bfd3ff;color:#0b5cad}
 .vlabel{font-size:13.5px;font-weight:600;margin:0 0 6px}
 .linkrow{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin-bottom:6px}
 .linkbox{flex:1 1 240px;min-width:0;background:#f7f9fc;border:1px solid var(--line);border-radius:7px;padding:9px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;word-break:break-all;overflow-wrap:anywhere}
@@ -345,7 +348,7 @@ var online=false;
 var signCache={};
 var signTried=false;
 
-var DATA_VER="20261224-1536";
+var DATA_VER="20261224-1553";
 function loadRecords(){
   var base=mergeExtra(seed.slice());
   try{
@@ -617,8 +620,18 @@ function bnBlock(list){
 function card(r){
   var box=el("div","item");
   var top=el("div","item-top");
-  top.appendChild(el("span","tag",r.code||"（无货号）"));
-  top.appendChild(el("span","tag seq",r.seq||"-"));
+  var codetag=el("span","tag",r.code||"（无货号）");
+  codetag.title="点击复制货号";
+  codetag.addEventListener("click",function(e){e.stopPropagation();copyText(String(r.code||""),"货号");});
+  top.appendChild(codetag);
+  var cpbtn=el("button","cpbtn","复制");
+  cpbtn.title="复制货号";
+  cpbtn.addEventListener("click",function(e){e.stopPropagation();copyText(String(r.code||""),"货号");});
+  top.appendChild(cpbtn);
+  var seqt=el("span","tag seq",r.seq||"-");
+  seqt.title="点击复制序号";
+  seqt.addEventListener("click",function(e){e.stopPropagation();copyText(String(r.seq||""),"序号");});
+  top.appendChild(seqt);
   box.appendChild(top);
   var body=el("div","item-body");
   var mode=state.f||"all";
