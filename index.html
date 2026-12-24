@@ -11,7 +11,7 @@
   setTimeout(function(){
     if(window.__HW_READY)return;
     var box=document.getElementById("results");
-    if(box && box.querySelector(".card"))return;
+    if(box && (box.children.length || box.querySelector(".item")))return;
     if(document.getElementById("hw-guard-box"))return;
     var b=document.createElement("div");
     b.id="hw-guard-box";
