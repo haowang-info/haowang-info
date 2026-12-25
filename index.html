@@ -1,7 +1,8 @@
 ﻿<!DOCTYPE html>
 <!DOCTYPE html>
 <html lang="zh-CN"><head>
-<!--HAOWANG-VER:20261225-1030-->
+<!--HAOWANG-VER:20261225-1717-->
+
 
 
 
@@ -387,7 +388,7 @@ var online=false;
 var signCache={};
 var signTried=false;
 
-var DATA_VER="20261225-1030";
+var DATA_VER="20261225-1717";
 function loadRecords(){
   var base=mergeExtra(seed.slice());
   try{
@@ -1457,7 +1458,7 @@ syncData(false);
 /* HAOWANG_AUTORELOAD：每2分钟静默看一眼线上版本号，发现更新就自动换数据，不用手动刷新 */
 (function(){
   if(!/^http/.test(location.protocol)) return;
-  var T="20261225-1030", SS="hw_auto_ver";
+  var T="20261225-1717", SS="hw_auto_ver";
   function tick(){
     try{
       var ctl=("AbortController" in window)?new AbortController():null;
