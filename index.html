@@ -1,7 +1,9 @@
 ﻿<!DOCTYPE html>
 <!DOCTYPE html>
 <html lang="zh-CN"><head>
-<!--HAOWANG-VER:20261226-0903-->
+<!--HAOWANG-VER:20261226-1030-->
+
+
 
 
 
@@ -390,7 +392,7 @@ var online=false;
 var signCache={};
 var signTried=false;
 
-var DATA_VER="20261226-0903";
+var DATA_VER="20261226-1030";
 function loadRecords(){
   var base=mergeExtra(seed.slice());
   try{
@@ -1491,6 +1493,58 @@ syncData(false);
     }catch(e){}
   }
   setInterval(tick,120000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)tick();});
+})();
+</script>
+<script>
+/* HAOWANG_AUTORELOAD：每30秒看一眼线上版本号（ver.txt，很小、不会吃到网页缓存），有更新就自动换成新数据，不用手动刷新 */
+(function(){
+  if(!/^http/.test(location.protocol)) return;
+  var T="20261226-1030", SS="hw_auto_ver", BASE=location.pathname.replace(/[^\/]*$/,"");
+  function tick(){
+    try{
+      fetch(BASE+"ver.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){
+        return r.ok?r.text():'';
+      }).then(function(t){
+        t=(t||'').trim();
+        if(!/^[0-9]{8}-[0-9]{4}$/.test(t)||t===T) return;
+        var last='';
+        try{last=sessionStorage.getItem(SS)||'';}catch(e){}
+        if(last===t) return;
+        try{sessionStorage.setItem(SS,t);}catch(e){}
+        var sep=location.search?(location.search+'&'):'?';
+        location.replace(location.pathname+sep+'v='+t+location.hash);
+      }).catch(function(){});
+    }catch(e){}
+  }
+  setInterval(tick,30000);
+  setTimeout(tick,8000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)tick();});
+})();
+</script>
+<script>
+/* HAOWANG_AUTORELOAD：每30秒看一眼线上版本号（ver.txt，很小、不会吃到网页缓存），有更新就自动换成新数据，不用手动刷新 */
+(function(){
+  if(!/^http/.test(location.protocol)) return;
+  var T="20261226-1030", SS="hw_auto_ver", BASE=location.pathname.replace(/[^\/]*$/,"");
+  function tick(){
+    try{
+      fetch(BASE+"ver.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){
+        return r.ok?r.text():'';
+      }).then(function(t){
+        t=(t||'').trim();
+        if(!/^[0-9]{8}-[0-9]{4}$/.test(t)||t===T) return;
+        var last='';
+        try{last=sessionStorage.getItem(SS)||'';}catch(e){}
+        if(last===t) return;
+        try{sessionStorage.setItem(SS,t);}catch(e){}
+        var sep=location.search?(location.search+'&'):'?';
+        location.replace(location.pathname+sep+'v='+t+location.hash);
+      }).catch(function(){});
+    }catch(e){}
+  }
+  setInterval(tick,30000);
+  setTimeout(tick,8000);
   document.addEventListener("visibilitychange",function(){if(!document.hidden)tick();});
 })();
 </script>
