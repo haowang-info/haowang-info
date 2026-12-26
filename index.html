@@ -1,7 +1,8 @@
 ﻿<!DOCTYPE html>
 <!DOCTYPE html>
 <html lang="zh-CN"><head>
-<!--HAOWANG-VER:20261226-1032-->
+<!--HAOWANG-VER:20261226-1036-->
+
 
 
 
@@ -393,7 +394,7 @@ var online=false;
 var signCache={};
 var signTried=false;
 
-var DATA_VER="20261226-1032";
+var DATA_VER="20261226-1036";
 function loadRecords(){
   var base=mergeExtra(seed.slice());
   try{
@@ -1462,14 +1463,15 @@ syncData(false);
 
 
 
+
 <script>
 /* HAOWANG_AUTORELOAD：每30秒看一眼线上版本号（ver.txt，很小、不会吃到网页缓存），有更新就自动换成新数据，不用手动刷新 */
 (function(){
   if(!/^http/.test(location.protocol)) return;
-  var T="20261226-1032", SS="hw_auto_ver", BASE=location.pathname.replace(/[^\/]*$/,"");
+  var T="20261226-1036", SS="hw_auto_ver", BASE=location.pathname.replace(/[^\/]*$/,"");
   function tick(){
     try{
-      fetch(BASE+"ver.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){
+      fetch(BASE+"ver.txt?t="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache","Pragma":"no-cache"}}).then(function(r){
         return r.ok?r.text():'';
       }).then(function(t){
         t=(t||'').trim();
