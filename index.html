@@ -1,7 +1,8 @@
 ﻿<!DOCTYPE html>
 <!DOCTYPE html>
 <html lang="zh-CN"><head>
-<!--HAOWANG-VER:20261226-1030-->
+<!--HAOWANG-VER:20261226-1032-->
+
 
 
 
@@ -392,7 +393,7 @@ var online=false;
 var signCache={};
 var signTried=false;
 
-var DATA_VER="20261226-1030";
+var DATA_VER="20261226-1032";
 function loadRecords(){
   var base=mergeExtra(seed.slice());
   try{
@@ -1458,75 +1459,14 @@ syncData(false);
 .bnlv-h .btn+.btn{margin-left:0}
 .bnlv-more{font-size:12px;color:#8a94a6;padding:2px 0 2px}
 </style>
-<script>
-/* HAOWANG_AUTORELOAD：每2分钟静默看一眼线上版本号，发现更新就自动换数据，不用手动刷新 */
-(function(){
-  if(!/^http/.test(location.protocol)) return;
-  var T="20261226-0903", SS="hw_auto_ver";
-  function tick(){
-    try{
-      var ctl=("AbortController" in window)?new AbortController():null;
-      fetch(location.href,{cache:"no-store",signal:ctl?ctl.signal:undefined}).then(function(r){
-        var rd=(r.body&&r.body.getReader)?r.body.getReader():null;
-        if(!rd) return null;
-        var buf="", cap=300000;
-        function step(){
-          return rd.read().then(function(o){
-            if(o.done){try{rd.cancel();}catch(e){} return buf;}
-            buf+=new TextDecoder("utf-8").decode(o.value);
-            if(buf.indexOf("HAOWANG-VER:")>=0||buf.length>cap){try{rd.cancel();}catch(e){} return buf;}
-            return step();
-          });
-        }
-        return step();
-      }).then(function(t){
-        if(!t) return;
-        var m=t.match(/HAOWANG-VER:([0-9A-Za-z\-]+)/);
-        if(m&&m[1]&&m[1]!==T){
-          var last="";
-          try{last=sessionStorage.getItem(SS)||"";}catch(e){}
-          if(last===m[1]) return;
-          try{sessionStorage.setItem(SS,m[1]);}catch(e){}
-          location.reload();
-        }
-      }).catch(function(){});
-    }catch(e){}
-  }
-  setInterval(tick,120000);
-  document.addEventListener("visibilitychange",function(){if(!document.hidden)tick();});
-})();
-</script>
+
+
+
 <script>
 /* HAOWANG_AUTORELOAD：每30秒看一眼线上版本号（ver.txt，很小、不会吃到网页缓存），有更新就自动换成新数据，不用手动刷新 */
 (function(){
   if(!/^http/.test(location.protocol)) return;
-  var T="20261226-1030", SS="hw_auto_ver", BASE=location.pathname.replace(/[^\/]*$/,"");
-  function tick(){
-    try{
-      fetch(BASE+"ver.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){
-        return r.ok?r.text():'';
-      }).then(function(t){
-        t=(t||'').trim();
-        if(!/^[0-9]{8}-[0-9]{4}$/.test(t)||t===T) return;
-        var last='';
-        try{last=sessionStorage.getItem(SS)||'';}catch(e){}
-        if(last===t) return;
-        try{sessionStorage.setItem(SS,t);}catch(e){}
-        var sep=location.search?(location.search+'&'):'?';
-        location.replace(location.pathname+sep+'v='+t+location.hash);
-      }).catch(function(){});
-    }catch(e){}
-  }
-  setInterval(tick,30000);
-  setTimeout(tick,8000);
-  document.addEventListener("visibilitychange",function(){if(!document.hidden)tick();});
-})();
-</script>
-<script>
-/* HAOWANG_AUTORELOAD：每30秒看一眼线上版本号（ver.txt，很小、不会吃到网页缓存），有更新就自动换成新数据，不用手动刷新 */
-(function(){
-  if(!/^http/.test(location.protocol)) return;
-  var T="20261226-1030", SS="hw_auto_ver", BASE=location.pathname.replace(/[^\/]*$/,"");
+  var T="20261226-1032", SS="hw_auto_ver", BASE=location.pathname.replace(/[^\/]*$/,"");
   function tick(){
     try{
       fetch(BASE+"ver.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){
