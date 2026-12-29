@@ -256,8 +256,8 @@ td.mini{white-space:nowrap}
   <!-- SECTION: header -->
   <div class="top">
     <div class="tabs" id="tabs">
-      <button class="tab" data-view="query">查询</button>
-      <button class="tab on" data-view="admin">后台录入</button>
+      <button class="tab on" data-view="query">查询</button>
+      <button class="tab" data-view="admin">后台录入</button>
       <button class="tab" data-view="records">产品信息更新</button>
       <button class="tab" data-view="bnlive">班牛实时更新</button>
     </div>
@@ -398,7 +398,7 @@ var online=false;
 var signCache={};
 var signTried=false;
 
-var DATA_VER="20261229-1142";
+var DATA_VER="20261229-1355";
 function loadRecords(){
   var base=mergeExtra(seed.slice());
   try{
@@ -1422,8 +1422,8 @@ document.getElementById("src-badge").addEventListener("click",function(){syncDat
 setSrc("内置快照 "+records.length+" 条",false);
 renderAll();
 window.__HW_READY=1;
-syncData(false);
-  setTimeout(function(){setView("query",true);},0);
+setTimeout(function(){syncData(false);},1200);
+  setView("query",true);
 })();
 </script>
 
